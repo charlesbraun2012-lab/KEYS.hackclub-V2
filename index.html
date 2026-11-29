@@ -3,440 +3,489 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEYS | Hack Club YSWS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Pixelify+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 <style>
-/* VOICE: utilitarian, precise, a little industrial: a parts sheet for a keychain program
-   IDEA: a stamped steel dog tag; the page reads like the spec card that ships with it
-   PICTURE: pixel intro (chain snaps, falls on a backpack, tag drops) then the tag beside a left-aligned hero
-   COLOUR and TYPE: ink #0A0A0A, off-white #FAFAFA, zinc rules, Hack Club red only on RSVP; Space Grotesk display, Plus Jakarta Sans body, IBM Plex Mono labels
-   LAYOUT: asymmetric hero, then ruled two-column sections (label left, content right), RSVP, footer */
-:root{--ink:#0A0A0A;--paper:#FAFAFA;--line:#27272a;--line2:#3f3f46;--mute:#a1a1aa;--accent:#ec3750;color-scheme:dark}
+/* ---------- Base ---------- */
+:root{
+  --ink:#0A0A0A;
+  --paper:#FAFAFA;
+  --muted:#a1a1aa;
+  --body-text:#c9ced6;
+  --hack-red:#ec3750;
+  --warm:255,214,140;
+  --bulb-width:clamp(92px,11vw,150px);
+  color-scheme:dark;
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.7 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-body.locked{overflow:hidden}
-a{color:inherit}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-0.03em;line-height:1.02;text-wrap:balance;margin:0}
-h1{font-size:clamp(42px,6.4vw,80px)}
-h2{font-size:clamp(30px,3.6vw,44px)}
-h3{font-size:22px;font-weight:500;letter-spacing:-0.02em}
-.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;color:var(--mute)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:2px;font:600 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease-out,background .15s ease-out}
-.btn:hover{transform:translateY(-1px)}
-.btn.accent{background:var(--accent);color:#fff}
-.btn.accent:hover{background:#ff4560}
-.tlink{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding:12px 0;transition:color .15s ease-out}
-.tlink:hover{color:var(--accent)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body{margin:0;background:var(--ink);color:var(--paper);font:18px/1.6 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px dashed var(--paper);outline-offset:4px}
 
-/* intro */
-#intro{position:fixed;inset:0;z-index:50;background:#000}
-#intro.gone{display:none}
-#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
-#hint{position:absolute;left:0;top:0;font:500 13px "IBM Plex Mono",monospace;color:var(--paper);white-space:nowrap;pointer-events:none}
-#pullBtn{position:absolute;bottom:16px;min-height:44px;padding:0 16px;border-radius:2px;font:500 13px "IBM Plex Mono",monospace;cursor:pointer}
-#pullBtn{left:16px;border:0;background:var(--accent);color:#fff;opacity:0}
-#pullBtn:focus{opacity:1}
+/* ---------- Workshop wall ---------- */
+.workshop{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;padding:0 max(5vw,16px) clamp(32px,6vh,64px)}
+.workshop::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(circle,#050505 2.2px,transparent 2.8px) 0 0/28px 28px,#141416}
+.workshop::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% 30%,transparent,rgba(5,5,5,.9) 85%),rgba(5,5,5,.55);
+  transition:opacity .5s ease-out}
+.workshop.is-on::after{opacity:.55}
 
-/* nav + hero */
-nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line)}
-.logo{font:700 22px "Space Grotesk",sans-serif;letter-spacing:-0.04em;text-decoration:none}
-nav .links{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;font-size:15px}
-nav .links a:not(.btn){text-decoration:none;color:var(--mute);padding:12px 0;transition:color .15s ease-out}
-nav .links a:not(.btn):hover{color:var(--paper)}
-nav .btn{min-height:40px;padding:0 16px;font-size:14px}
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(48px,8vw,112px)}
-.hero .lede{font-size:19px;color:#d4d4d8;max-width:32em;margin:24px 0 32px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.tag{position:relative;width:100%;aspect-ratio:1.78;transform:rotate(-3deg);
-  clip-path:polygon(0 36px,12px 36px,12px 24px,24px 24px,24px 12px,36px 12px,36px 0,calc(100% - 36px) 0,calc(100% - 36px) 12px,calc(100% - 24px) 12px,calc(100% - 24px) 24px,calc(100% - 12px) 24px,calc(100% - 12px) 36px,100% 36px,100% calc(100% - 36px),calc(100% - 12px) calc(100% - 36px),calc(100% - 12px) calc(100% - 24px),calc(100% - 24px) calc(100% - 24px),calc(100% - 24px) calc(100% - 12px),calc(100% - 36px) calc(100% - 12px),calc(100% - 36px) 100%,36px 100%,36px calc(100% - 12px),24px calc(100% - 12px),24px calc(100% - 24px),12px calc(100% - 24px),12px calc(100% - 36px),0 calc(100% - 36px));
-  background:linear-gradient(125deg,#eef1f5 0 20%,#b9bec7 20% 34%,#e2e5ea 34% 46%,#9aa0ab 46% 68%,#cfd3d9 68%);
-  box-shadow:inset 0 6px 0 #fff,inset 0 -6px 0 #6b707c,inset 6px 0 0 #f4f6f9,inset -6px 0 0 #7c818c;
-  display:flex;flex-direction:column;justify-content:center;padding:6% 7% 6% 22%}
-.tag:before{content:"";position:absolute;inset:20px;box-shadow:inset 3px 3px 0 #0003,inset -3px -3px 0 #fff9;pointer-events:none}
-.tag .hole{position:absolute;left:8%;top:50%;width:6%;aspect-ratio:1;transform:translateY(-50%);background:var(--ink);box-shadow:inset 3px 3px 0 #000}
-.stamp{font-family:"IBM Plex Mono",monospace;font-weight:700;text-transform:uppercase;color:#3a3d44;text-shadow:2px 2px 0 #ffffffb0;margin:0}
-.tag .big{font-size:clamp(26px,4.6vw,56px);line-height:1;letter-spacing:-0.02em}
-.tag .small{font-size:clamp(11px,1.3vw,15px);margin-top:12px;line-height:1.6}
+/* ---------- Lamp ---------- */
+.lamp{position:absolute;left:50%;top:calc(var(--bulb-width) * -0.42);width:var(--bulb-width);margin-left:calc(var(--bulb-width) / -2);z-index:3}
+.lamp__bulb{display:block;width:100%;height:auto;image-rendering:pixelated;filter:grayscale(.9) brightness(.32);transition:filter .15s}
+.is-on .lamp__bulb{filter:drop-shadow(0 6px 22px rgba(var(--warm),.55))}
+.lamp__beam{position:absolute;left:50%;top:76%;z-index:-1;width:min(118vw,1500px);height:110vh;transform:translateX(-50%);pointer-events:none;
+  clip-path:polygon(47.5% 0,52.5% 0,100% 100%,0 100%);
+  background:radial-gradient(ellipse 50% 70% at 50% 0,rgba(var(--warm),.34),rgba(var(--warm),.12) 45%,rgba(var(--warm),0) 75%);
+  opacity:0;transition:opacity .35s ease-out}
+.is-on .lamp__beam{opacity:1}
 
-/* ruled sections */
-.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
-.sec .side{align-self:start}
-.sec .side .mono{display:block;margin-top:14px;max-width:22em}
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.rows>li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
-.rows>li p{margin:0;color:#d4d4d8}
-.rulelist{border-top:1px solid var(--line)}
-.rulelist summary .rn{font:500 13px "IBM Plex Mono",monospace;color:var(--accent);width:2.6em;flex:none;padding-top:4px}
-.rulelist summary .rt{flex:1}
-.rb{padding:0 0 22px 2.6em}
-.rb p{margin:0 0 8px;color:#d4d4d8}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ticks li{display:block;position:relative;padding:0 0 0 26px;border:0;color:#d4d4d8}
-.ticks li:before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:5px;border-left:1.5px solid var(--paper);border-bottom:1.5px solid var(--paper);transform:rotate(-45deg)}
-.ticks li.no:before{width:12px;height:0;top:.8em;left:1px;border:0;border-top:1.5px solid var(--accent);transform:none}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px}
-.cols>div>.mono{display:block;margin-bottom:10px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:500 19px "Space Grotesk",sans-serif;letter-spacing:-0.02em;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"";flex:none;width:12px;height:12px;margin-top:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .15s ease-out}
-details[open] summary:after{transform:rotate(225deg);margin-top:12px}
-details p{margin:0 0 20px;color:#d4d4d8;max-width:40em}
-.note{margin-top:20px}
-.rsvp-sec h2{font-size:clamp(36px,5vw,64px)}
-.rsvp-sec p{color:#d4d4d8;max-width:30em;margin:18px 0 28px}
-footer{border-top:1px solid var(--line);padding-block:24px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
-footer button{background:none;border:1px solid var(--line2);color:var(--paper);border-radius:2px;min-height:44px;padding:0 16px;font:500 13px "IBM Plex Mono",monospace;cursor:pointer;transition:border-color .15s ease-out}
-footer button:hover{border-color:var(--paper)}
-@media(max-width:820px){.hero,.sec{grid-template-columns:minmax(0,1fr)}.hero .figure{order:-1;max-width:520px;padding:8px 10px}.rows>li{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,summary:after{transition:none}}
+/* ---------- Pull chain ---------- */
+.chain-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;image-rendering:pixelated}
+.pull-handle{position:absolute;left:0;top:0;z-index:5;width:44px;height:52px;padding:0;border:0;background:none;cursor:grab;touch-action:none;will-change:transform}
+.pull-handle:active{cursor:grabbing}
+.pull-handle__knob{position:absolute;left:15px;top:4px;width:14px;height:20px;background:#b88a2c;
+  clip-path:polygon(30% 0,70% 0,100% 55%,100% 85%,80% 100%,20% 100%,0 85%,0 55%);box-shadow:inset 3px 0 0 #f2c14e,inset -3px 0 0 #6b4a12}
+.is-on .pull-handle__knob{background:#f2c14e}
+
+/* ---------- Signs and key ---------- */
+.signs{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--bulb-width) + 64px) minmax(0,1fr);gap:8px;align-items:center;
+  width:min(100%,1080px);padding-top:clamp(64px,12vh,128px)}
+.sign{justify-self:center;width:min(100%,300px);padding:0;border:0;background:none;cursor:pointer}
+.sign img{display:block;width:100%;height:auto;filter:grayscale(1) brightness(.32);opacity:.7;transition:filter .2s,opacity .2s,transform .15s}
+.sign:hover img{transform:translateY(-2px)}
+.is-on .sign img{filter:none;opacity:1;animation:neon-flicker .9s steps(1) both}
+.is-on .sign--docs img{animation-delay:.28s}
+@keyframes neon-flicker{
+  0%,18%{filter:grayscale(1) brightness(.32);opacity:.7}
+  10%,30%,50%,100%{filter:none;opacity:1}
+  38%{filter:grayscale(1) brightness(.5);opacity:.8}
+}
+.key-art{position:relative;z-index:2;display:block;width:min(88vw,780px);height:auto;margin-top:clamp(48px,15vh,150px);
+  filter:brightness(.16) saturate(.6);transition:filter .6s ease-out}
+.is-on .key-art{filter:drop-shadow(0 8px 30px rgba(var(--warm),.28))}
+.title{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(10px,2vh,18px);margin:clamp(10px,2vh,20px) 0 auto;text-align:center;
+  opacity:.32;transition:opacity .5s ease-out}
+.is-on .title{opacity:1}
+.title__kicker{font:600 clamp(15px,1.6vw,18px)/1 "Pixelify Sans",sans-serif;color:#e8c46a}
+.title h1{margin:0;font:400 clamp(26px,4.6vw,52px)/1.1 "Silkscreen",monospace}
+
+@media(max-aspect-ratio:4/5){.key-art{margin-top:24vh}.title{margin-top:4vh}}
+@media(max-width:600px){.signs{grid-template-columns:minmax(0,1fr) calc(var(--bulb-width) + 40px) minmax(0,1fr);gap:4px}}
+
+/* ---------- Modals ---------- */
+.modal{--neon:#5cc8ff;--neon-glow:rgba(92,200,255,.22);--rule-line:#1d4c66;
+  width:min(620px,92vw);max-height:min(86vh,86dvh);margin:auto;padding:0;border:0;background:transparent;color:var(--paper);overflow:visible}
+.modal--docs{--neon:#e27bff;--neon-glow:rgba(226,123,255,.2);--rule-line:#5a2a6b}
+.modal::backdrop{background:rgba(0,0,0,.82)}
+.modal[open]{animation:modal-buzz .5s steps(1) both}
+@keyframes modal-buzz{0%{opacity:0}12%,34%,56%,100%{opacity:1}22%{opacity:.25}44%{opacity:.6}}
+.modal__panel{position:relative;display:flex;flex-direction:column;max-height:min(86vh,86dvh);
+  padding:clamp(22px,4vw,36px) clamp(22px,5vw,44px) clamp(18px,3vw,28px)}
+.modal__frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.modal__frame-glow{fill:#050608;stroke:var(--neon-glow);stroke-width:11;stroke-linejoin:round}
+.modal__frame-line{fill:none;stroke:var(--neon);stroke-width:4;stroke-linejoin:miter}
+.modal__head,.modal__body{position:relative}
+.modal__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.modal__head h2{margin:0;line-height:0}
+.modal__head img{width:clamp(150px,34vw,210px);height:auto;margin-left:-6px;transform:rotate(-2deg)}
+.modal--docs .modal__head img{transform:rotate(1.5deg)}
+.modal__close{flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:400 24px/1 "VT323",monospace;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.modal__close:hover{color:var(--neon)}
+.modal__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  margin-right:-10px;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--neon) transparent}
+.dashed-rule{background:linear-gradient(90deg,var(--rule-line) 0 6px,transparent 6px 12px) bottom/12px 2px repeat-x}
+.dashed-rule:last-child{background:none}
+
+/* FAQ */
+.faq-item summary{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:4px;padding:16px 0;list-style:none;cursor:pointer;
+  font:400 clamp(23px,3vw,27px)/1.15 "VT323",monospace}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"+";color:var(--neon)}
+.faq-item[open] summary::before{content:"\2013"}
+.faq-item summary:hover{color:var(--neon)}
+.faq-item p{margin:-4px 0 18px 1.4em;padding-left:4px;color:var(--body-text);font-size:17px;line-height:1.55;max-width:36em}
+
+/* Docs */
+.rule{padding:14px 0 16px}
+.rule h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font:400 clamp(23px,3vw,27px)/1.15 "VT323",monospace}
+.rule__number{flex:none;color:var(--neon)}
+.rule h4{margin:10px 0 6px;font:400 21px/1.2 "VT323",monospace;color:var(--muted)}
+.rule p{margin:0 0 6px;color:var(--body-text);font-size:17px;line-height:1.5}
+.rule code{font:400 1.2em/1 "VT323",monospace;color:var(--neon);white-space:nowrap}
+.rule__columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px}
+@media(max-width:520px){.rule__columns{grid-template-columns:minmax(0,1fr)}}
+.checklist{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.checklist li{position:relative;padding-left:22px;color:var(--body-text);font-size:17px;line-height:1.5}
+.checklist li::before{content:"";position:absolute;left:4px;top:.62em;width:6px;height:6px;background:var(--neon)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(prefers-reduced-motion:reduce){
+  .modal[open],.is-on .sign img{animation:none}
+  .lamp__bulb,.lamp__beam,.sign img,.key-art,.title,.workshop::after{transition:none}
+}
 </style>
 </head>
-<body class="locked">
+<body>
 
-<div id="intro" aria-label="Intro animation: pull the chain until it snaps">
-  <canvas id="cv"></canvas>
-  <div id="hint" aria-hidden="true"></div>
-  <button id="pullBtn" type="button">Pull the chain</button>
-</div>
+<main class="workshop" id="workshop">
+  <div class="lamp" id="lamp" aria-hidden="true">
+    <img class="lamp__bulb" id="lampBulb" src="bulb.png" alt="" width="304" height="586">
+    <div class="lamp__beam"></div>
+  </div>
 
-<div class="wrap">
+  <canvas class="chain-canvas" id="chainCanvas" aria-hidden="true"></canvas>
+  <button class="pull-handle" id="pullHandle" type="button" aria-pressed="false" aria-label="Light switch: pull the chain">
+    <span class="pull-handle__knob"></span>
+  </button>
+
+  <nav class="signs" aria-label="Info">
+    <button class="sign sign--faq" type="button" data-opens="faq" aria-haspopup="dialog"><img src="faq.png" alt="FAQ" width="431" height="188"></button>
+    <span></span>
+    <button class="sign sign--docs" type="button" data-opens="docs" aria-haspopup="dialog"><img src="docs.png" alt="Docs" width="389" height="213"></button>
   </nav>
 
-  <header class="hero">
-    <div>
-      <span class="mono">Hack Club Draft YSWS</span>
-      <h1 style="margin-top:18px">Design your keychain. We'll fund you.</h1>
-      <p class="lede">Design your own keychain, ship the design, get funded, and clip it on your bag.</p>
-      <div class="ctas">
-        <a class="btn accent rsvp" href="#rsvp">RSVP now</a>
-        <a class="tlink" href="https://hackclub.com/slack">Join the Slack</a>
-      </div>
-    </div>
-    <div class="figure" aria-hidden="true">
-      <div class="tag">
-        <span class="hole"></span>
-        <p class="stamp big">#KEYS</p>
-        <p class="stamp small">Hack Club YSWS</p>
-      </div>
-    </div>
-  </header>
+  <img class="key-art" src="key.png" alt="KEYS" width="900" height="330">
 
-  <main>
-    <section class="sec" id="rules">
-      <div class="side">
-        <h2>Guidlines</h2>
-      </div>
-      <div class="rulelist">
-        <details><summary><span class="rn">R1</span><span class="rt">Eligibility &amp; originality</span></summary>
-        <div class="rb">
-        <ul class="ticks">
+<dialog class="modal modal--faq" id="faq" aria-labelledby="faqTitle">
+  <div class="modal__panel">
+    <svg class="modal__frame" aria-hidden="true"><path class="modal__frame-glow"/><path class="modal__frame-line"/></svg>
+    <div class="modal__head">
+      <h2 id="faqTitle"><img src="faq.png" alt="FAQ" width="431" height="188"></h2>
+      <button class="modal__close" type="button" aria-label="Close FAQ">close</button>
+    </div>
+    <div class="modal__body">
+      <details class="faq-item dashed-rule"><summary>How much does it cost?</summary><p>Nothing, it's free. You send us your design, we send you money to build it.</p></details>
+      <details class="faq-item dashed-rule"><summary>I've never done CAD. Can I still join?</summary><p>Yep! A keychain is honestly a pretty good first project. Ask in the Slack channel and someone'll help you get going.</p></details>
+      <details class="faq-item dashed-rule"><summary>What software can I use?</summary><p>Whatever you like, as long as it can export STEP (for CAD) or Gerber (for PCBs). Onshape, Fusion, KiCad and Tracewright all work.</p></details>
+      <details class="faq-item dashed-rule"><summary>Can I submit more than once?</summary><p>Yeah, ship as many as you want. Just don't spam low-quality projects, or you won't be able to ship anymore.</p></details>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal modal--docs" id="docs" aria-labelledby="docsTitle">
+  <div class="modal__panel">
+    <svg class="modal__frame" aria-hidden="true"><path class="modal__frame-glow"/><path class="modal__frame-line"/></svg>
+    <div class="modal__head">
+      <h2 id="docsTitle"><img src="docs.png" alt="Docs" width="389" height="213"></h2>
+      <button class="modal__close" type="button" aria-label="Close docs">close</button>
+    </div>
+    <div class="modal__body">
+      <section class="rule dashed-rule">
+        <h3><span class="rule__number">1)</span>Eligibility &amp; Originality</h3>
+        <ul class="checklist">
           <li>You're a teenager, 18 and under.</li>
           <li>The work is original and made by you.</li>
         </ul>
-        </div></details>
-        <details><summary><span class="rn">R2</span><span class="rt">Daily utility &amp; keychain form factor</span></summary>
-        <div class="rb">
-        <ul class="ticks">
-          <li>Solves a real problem</li>
-          <li>Has a >4 mm keyring hole and is below 60x60x20mm</li>
-          <li class="no">No purely decorative objects (nameplates or plain logos)</li>
+      </section>
+      <section class="rule dashed-rule">
+        <h3><span class="rule__number">2)</span>Daily Utility &amp; Keychain Form Factor</h3>
+        <ul class="checklist">
+          <li>Solves a real problem.</li>
+          <li><span>Has a <code>&gt;4 mm</code> keyring hole and fits within <code>60 x 60 x 20 mm</code>.</span></li>
+          <li>No purely decorative objects (nameplates or plain logos).</li>
         </ul>
-        </div></details>
-        <details><summary><span class="rn">R3</span><span class="rt">Time tracking &amp; grant rate</span></summary>
-        <div class="rb">
-        <ul class="ticks">
-          <li>Qualified hours earn <strong>~$8/hour</strong> through HCB, for parts and manufacturing.</li>
-          <li><strong>Lapse is required</strong> for CAD, PCB layout, assembly, and soldering .</li>
-          <li><strong>Hackatime</strong> is used for firmware and code.</li>
+      </section>
+      <section class="rule dashed-rule">
+        <h3><span class="rule__number">3)</span>Time Tracking &amp; Grant Rate</h3>
+        <ul class="checklist">
+          <li>Qualified hours earn ~$8/hour through HCB, for parts and manufacturing.</li>
+          <li>Lapse is required for CAD, PCB layout, assembly, and soldering.</li>
+          <li>Hackatime is used for firmware and code.</li>
         </ul>
-        </div></details>
-        <details><summary><span class="rn">R4</span><span class="rt">What counts vs. what doesn't</span></summary>
-        <div class="rb">
-        <div class="cols">
-          <div><span class="mono">Counts</span>
-            <ul class="ticks">
+      </section>
+      <section class="rule dashed-rule">
+        <h3><span class="rule__number">4)</span>What Counts vs. What Doesn't</h3>
+        <div class="rule__columns">
+          <div>
+            <h4>Counts</h4>
+            <ul class="checklist">
               <li>CAD and PCB work</li>
               <li>Coding firmware</li>
               <li>Assembly</li>
             </ul>
           </div>
-          <div><span class="mono">Doesn't count</span>
-            <ul class="ticks">
-              <li class="no">3D printing / slicing time</li>
-              <li class="no">Idle time</li>
-              <li class="no">Work unrelated to the project</li>
-              <li class="no">Making the Repo</li>
+          <div>
+            <h4>Doesn't count</h4>
+            <ul class="checklist">
+              <li>3D printing / slicing time</li>
+              <li>Idle time</li>
+              <li>Work unrelated to the project</li>
+              <li>Making the repo</li>
             </ul>
           </div>
         </div>
-        </div></details>
-        <details><summary><span class="rn">R5</span><span class="rt">Shipping &amp; submission</span></summary>
-        <div class="rb">
+      </section>
+      <section class="rule dashed-rule">
+        <h3><span class="rule__number">5)</span>Shipping &amp; Submission</h3>
         <p>Submit a public GitHub repo with:</p>
-        <ul class="ticks">
+        <ul class="checklist">
           <li>Source CAD and PCB files</li>
-          <li>Step for CAD, Gerber for PCB</li>
-          <li>Code (if applicale)</li>
-          <li>A BOM</li>
-          <li>Lapse and Hackatime in the journal.md</li>
-          <li>A README with photos of the design</li>
+          <li><span><code>STEP</code> for CAD, <code>Gerber</code> for PCB</span></li>
+          <li>Code (if applicable)</li>
+          <li><span>A <code>BOM</code></span></li>
+          <li><span>Lapse and Hackatime in <code>journal.md</code></span></li>
+          <li><span>A <code>README.md</code> with photos of the design</span></li>
         </ul>
-        </div></details>
-      </div>
-    </section>
-
-    <section class="sec" id="faq">
-      <div class="side"><h2>FAQ</h2></div>
-      <div style="border-top:1px solid var(--line)">
-        <details><summary>How much does it cost?</summary><p>Nothing. You ship the design, we ship funding.</p></details>
-        <details><summary>I've never done CAD. Can I join?</summary><p>Yes. Keychains are a great first project. Ask in the Slack channel and someone will help you get started.</p></details>
-        <details><summary>What software can I use?</summary><p>Anything that exports a Step/Gerber file: Onshape, Fusion, KiCad, Tracewright</p></details>
-        <details><summary>Can I submit more than once?</summary><p>Ship as much as you want, spamming low quality projects will lead to you being unable to ship</p></details>
-      </div>
-    </section>
-
-  <footer>
-    <span class="mono">Heloo larpers named aarav and 1mon.</span>
-  </footer>
-</div>
+      </section>
+    </div>
+  </div>
+</dialog>
 
 <script>
-/* Paste your RSVP form link here (e.g. a Hack Club form or Airtable link). */
-const RSVP_URL="";
-if(RSVP_URL)for(const a of document.querySelectorAll('a.rsvp'))a.href=RSVP_URL;
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Pull-chain lamp ---------- */
 {
-const hint=document.getElementById('hint'),intro=document.getElementById('intro'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const G=2200,SNAP=1.12;
-let PX=4,stars=[],A0,B0,wave=1,rise=0,bagOff=0,W,H,dpr,L,N,A,B,bag,tag,pts=[],pinA=true,pinB=true,broken=-1,drag=false,auto=false,gi=-1,ptr={x:0,y:0},state='taut',shake=0,sparks=[],clock=0,stT=0,acc=0,last=0,raf=0,zoomF=null;
+  const workshop = document.getElementById('workshop');
+  const lamp = document.getElementById('lamp');
+  const lampBulb = document.getElementById('lampBulb');
+  const canvas = document.getElementById('chainCanvas');
+  const context = canvas.getContext('2d');
+  const handle = document.getElementById('pullHandle');
 
-function layout(){
-  W=innerWidth;H=innerHeight;PX=W<600?3:4;
-  cv.width=Math.ceil(W/PX);cv.height=Math.ceil(H/PX);
-  const bw=Math.min(W*0.52,380,H*0.5),bh=bw*1.2;
-  bag={w:bw,h:bh,x:W/2,y:H*0.5,dome:bh*0.16};
-  const span=Math.min(W*0.9,bw*1.55);
-  A={x:W/2-span/2,y:H*0.24};B={x:W/2+span/2,y:H*0.24};A0={...A};B0={...B};
-  N=Math.max(14,Math.round(span/24)+1);L=span/(N-1)*0.995;
-  const tw=bw*0.62;tag={w:tw,tx:bag.x+bw*0.04,ty:bag.y+bh*0.5,x:0,y:0,rot:0,t:0,land:-1};
-}
-function reset(){
-  layout();stars=Array.from({length:Math.round(W*H/5200)},()=>{const z=Math.random();return{x:Math.random(),y:Math.random(),z,f:0.6+Math.random()*2.5,p:Math.random()*9,big:z>0.94,c:Math.random()<.08?'#ec3750':(Math.random()<.25?'#bcd4ff':'#ffffff')}});pts=[];
-  for(let i=0;i<N;i++){const x=A.x+(B.x-A.x)*i/(N-1);pts.push({x,y:A.y,px:x,py:A.y})}
-  rise=0;bagOff=H;pinA=pinB=true;P={x:W/2,y:A.y,vx:0,vy:0};pf=0.5;broken=-1;drag=auto=false;gi=-1;state='taut';sparks=[];shake=0;clock=0;stT=0;intro.style.opacity=1;
-  tag.x=tag.tx;tag.y=-tag.w;tag.rot=0.7;
-}
-const yTop=x=>{const u=(x-bag.x)/(bag.w/2);return bag.y+bagOff+bag.dome*u*u};
+  const PIXEL_SCALE = 2;            // draw at half resolution for a pixel look
+  const LINK_LENGTH = 14;
+  const SWING_STIFFNESS = 60;       // how hard the handle springs back to rest
+  const SWING_DAMPING = 5;
+  const LAMP_STIFFNESS = 160;
+  const LAMP_DAMPING = 11;
+  const TOGGLE_STRETCH = 0.22;      // pull 22% past rest length to click the switch
+  const MAX_STRETCH = 0.4;
+  const CLICK_DRAG_LIMIT = 6;       // px of movement before a press counts as a drag
 
-function collide(p){
-  const dx=p.x-bag.x;if(Math.abs(dx)>bag.w/2)return;
-  const top=yTop(p.x)-L*0.22;
-  if(p.y>top&&p.y<bag.y+bagOff+bag.h){
-    if(p.py<=yTop(p.px)+L*0.3){p.y=top;p.px=p.x-(p.x-p.px)*0.25;p.py=p.y}
-    else{const s=dx<0?-1:1;p.x=bag.x+s*(bag.w/2+L*0.2)}
+  const light = { isOn: false };
+  const chain = { restLength: 110 };
+  const handlePos = { x: 0, y: 0, velocityX: 0, velocityY: 0 };
+  const lampMotion = { offset: 0, velocity: 0 };
+  const drag = { active: false, pointerId: null, startX: 0, startY: 0, moved: false, toggled: false, pointerX: 0, pointerY: 0 };
+  let suppressNextClick = false;
+  let lastFrameTime = 0;
+
+  function chainAnchor() {
+    const stageBox = workshop.getBoundingClientRect();
+    const bulbBox = lampBulb.getBoundingClientRect();
+    return {
+      x: bulbBox.left - stageBox.left + bulbBox.width * 0.93,
+      y: bulbBox.top - stageBox.top + bulbBox.height * 0.585,
+      socketX: bulbBox.left - stageBox.left + bulbBox.width * 0.65,
+    };
   }
-}
-let P={x:0,y:0,vx:0,vy:0},pf=0.5;
-function taut(dt){
-  if(auto)ptr.y+=520*dt;
-  if(!drag){A.x=A0.x+Math.sin(clock*0.7)*L*0.8;A.y=A0.y+Math.sin(clock*0.9+1)*L*1.1;B.x=B0.x+Math.sin(clock*0.6+2)*L*0.8;B.y=B0.y+Math.sin(clock*0.8+4)*L*1.1}
-  wave+=((drag?0:1)-wave)*Math.min(1,dt*(drag?10:1.5));
-  const rx=A.x+(B.x-A.x)*pf,ry=A.y+(B.y-A.y)*pf;
-  if(drag){P.x=ptr.x;P.y=ptr.y;P.vx=P.vy=0;pf=gi/(N-1)}
-  else{P.vx+=((rx-P.x)*900-P.vx*9)*dt;P.vy+=((ry-P.y)*900-P.vy*9)*dt;P.x+=P.vx*dt;P.y+=P.vy*dt}
-  const k=Math.round(pf*(N-1));
-  for(let i=0;i<N;i++){
-    const p=pts[i];
-    if(i<=k){const t=k?i/k:0;p.x=A.x+(P.x-A.x)*t;p.y=A.y+(P.y-A.y)*t}
-    else{const t=(i-k)/(N-1-k);p.x=P.x+(B.x-P.x)*t;p.y=P.y+(B.y-P.y)*t}
-    const t=i/(N-1),amp=wave*L*0.9*(0.35+0.65*Math.sin(Math.PI*t));
-    p.y+=Math.sin(t*Math.PI*2.4-clock*1.6)*amp;p.x+=Math.cos(t*Math.PI*1.7-clock*1.1)*amp*0.25;
-    p.px=p.x;p.py=p.y;
+
+  function resize() {
+    canvas.width = Math.ceil(workshop.clientWidth / PIXEL_SCALE);
+    canvas.height = Math.ceil(workshop.clientHeight / PIXEL_SCALE);
+    chain.restLength = Math.max(80, Math.min(140, innerHeight * 0.14));
+    const anchor = chainAnchor();
+    handlePos.x = anchor.x;
+    handlePos.y = anchor.y + chain.restLength;
+    handlePos.velocityX = handlePos.velocityY = 0;
   }
-}
-function physics(dt){
-  if(state==='taut'){taut(dt);return}
-  for(let i=0;i<N;i++){
-    const p=pts[i];
-    if((i===0&&pinA)||(i===N-1&&pinB))continue;
-    if(drag&&i===gi){p.x=p.px=ptr.x;p.y=p.py=ptr.y;continue}
-    const vx=(p.x-p.px)*0.99,vy=(p.y-p.py)*0.99;
-    p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+G*dt*dt;
+
+  function setLight(isOn) {
+    light.isOn = isOn;
+    workshop.classList.toggle('is-on', isOn);
+    handle.setAttribute('aria-pressed', String(isOn));
+    try { navigator.vibrate && navigator.vibrate(15); } catch (error) {}
   }
-  for(let k=0;k<20;k++){
-    for(let j=0;j<N-1;j++){
-      if(j===broken)continue;
-      const a=pts[j],b=pts[j+1];
-      const wa=((j===0&&pinA)||(drag&&j===gi))?0:1,wb=((j+1===N-1&&pinB)||(drag&&j+1===gi))?0:1;
-      if(!wa&&!wb)continue;
-      const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-L)/d/(wa+wb);
-      a.x+=dx*f*wa;a.y+=dy*f*wa;b.x-=dx*f*wb;b.y-=dy*f*wb;
+
+  function yank() {
+    handlePos.velocityY += 900;
+    lampMotion.velocity += 220;
+    setLight(!light.isOn);
+  }
+
+  function step(seconds) {
+    const anchor = chainAnchor();
+    const restX = anchor.x;
+    const restY = anchor.y + chain.restLength;
+
+    if (drag.active) {
+      let dx = drag.pointerX - anchor.x;
+      let dy = drag.pointerY - anchor.y;
+      const distance = Math.hypot(dx, dy) || 1;
+      const maxDistance = chain.restLength * (1 + MAX_STRETCH);
+      if (distance > maxDistance) { dx *= maxDistance / distance; dy *= maxDistance / distance; }
+      const nextX = anchor.x + dx;
+      const nextY = anchor.y + dy;
+      handlePos.velocityX = (nextX - handlePos.x) / seconds;
+      handlePos.velocityY = (nextY - handlePos.y) / seconds;
+      handlePos.x = nextX;
+      handlePos.y = nextY;
+      const stretch = Math.min(distance, maxDistance) / chain.restLength - 1;
+      if (!drag.toggled && stretch > TOGGLE_STRETCH && dy > 0) { drag.toggled = true; setLight(!light.isOn); }
+    } else if (prefersReducedMotion) {
+      handlePos.x = restX; handlePos.y = restY;
+    } else {
+      handlePos.velocityX += (-SWING_STIFFNESS * (handlePos.x - restX) - SWING_DAMPING * handlePos.velocityX) * seconds;
+      handlePos.velocityY += (-SWING_STIFFNESS * (handlePos.y - restY) - SWING_DAMPING * handlePos.velocityY) * seconds;
+      handlePos.x += handlePos.velocityX * seconds;
+      handlePos.y += handlePos.velocityY * seconds;
     }
-    if(pinA){pts[0].x=A.x;pts[0].y=A.y}if(pinB){pts[N-1].x=B.x;pts[N-1].y=B.y}
-    if(state!=='taut')for(const p of pts)collide(p);
-  }
-}
-function stretch(){
-  if(!drag)return 1;
-  return (Math.hypot(ptr.x-A.x,ptr.y-A.y)+Math.hypot(B.x-ptr.x,B.y-ptr.y))/((N-1)*L);
-}
-function snap(){
-  const k=Math.min(N-2,Math.max(1,gi));const a=pts[k],b=pts[k+1],x=(a.x+b.x)/2,y=(a.y+b.y)/2;
-  broken=k;drag=auto=false;pinA=pinB=false;state='drop';stT=0;shake=16;
-  for(const p of pts){const vx=(bag.x-p.x)*0.012;p.px=p.x-vx;p.py=p.y+3}
-  for(let i=0;i<26;i++){const t=Math.random()*Math.PI*2,s=200+Math.random()*520;sparks.push({x,y,vx:Math.cos(t)*s,vy:Math.sin(t)*s-150,life:.4+Math.random()*.4})}
-  try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
-}
 
-function steel(len){
-  const g=ctx.createLinearGradient(0,-len*.4,0,len*.4);
-  g.addColorStop(0,'#f4f6fa');g.addColorStop(.4,'#f4f6fa');g.addColorStop(.4,'#9aa0ad');g.addColorStop(.75,'#9aa0ad');g.addColorStop(.75,'#5e6372');g.addColorStop(1,'#5e6372');
-  return g;
-}
-function drawLink(x,y,ang,face,heat){
-  const len=L;ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.lineCap='round';
-  if(face){
-    ctx.lineWidth=len*0.2;ctx.strokeStyle=steel(len);
-    ctx.beginPath();ctx.ellipse(0,0,len*0.62,len*0.32,0,0,Math.PI*2);ctx.stroke();
-    if(heat>0){ctx.globalAlpha=heat;ctx.strokeStyle='#ec3750';ctx.stroke();ctx.globalAlpha=1}
-    ctx.lineWidth=len*0.05;ctx.strokeStyle='#ffffffaa';
-    ctx.beginPath();ctx.ellipse(0,-len*0.03,len*0.6,len*0.3,0,Math.PI*1.1,Math.PI*1.7);ctx.stroke();
-  }else{
-    ctx.lineWidth=len*0.22;ctx.strokeStyle=steel(len*.5);
-    ctx.beginPath();ctx.moveTo(-len*0.55,0);ctx.lineTo(len*0.55,0);ctx.stroke();
-    if(heat>0){ctx.globalAlpha=heat;ctx.strokeStyle='#ec3750';ctx.stroke();ctx.globalAlpha=1}
-  }
-  ctx.restore();
-}
-function drawBolt(p){
-  const r=L*0.55;ctx.save();ctx.translate(p.x,p.y);
-  ctx.fillStyle='#1b1c1f';ctx.beginPath();ctx.arc(0,0,r*1.5,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle=steel(r*2);ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.fill();
-  ctx.restore();
-}
-function drawBag(){
-  const {x,y,w,h,dome}=bag,l=x-w/2,r=x+w/2,b=y+h,c=w*0.12;
-  const glow=ctx.createRadialGradient(x,y+h*0.2,0,x,y+h*0.2,w*1.1);
-  glow.addColorStop(0,'#ffffff12');glow.addColorStop(1,'#ffffff00');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#0c0c0d';ctx.strokeStyle='#2b2b2f';ctx.lineWidth=2;
-  for(const s of[-1,1]){ctx.beginPath();ctx.roundRect(x+s*w*0.5-(s>0?w*0.02:w*0.08),y+h*0.1,w*0.1,h*0.75,w*0.04);ctx.fill();ctx.stroke()}
-  ctx.lineWidth=w*0.045;ctx.strokeStyle='#18181b';ctx.lineCap='round';
-  ctx.beginPath();ctx.moveTo(x-w*0.12,y+2);ctx.bezierCurveTo(x-w*0.12,y-h*0.14,x+w*0.12,y-h*0.14,x+w*0.12,y+2);ctx.stroke();
-  ctx.lineWidth=1.5;ctx.strokeStyle='#3a3a40';ctx.stroke();
-  const g=ctx.createLinearGradient(l,y,r,b);g.addColorStop(0,'#1f1f23');g.addColorStop(.55,'#0e0e10');g.addColorStop(1,'#050506');
-  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(l,y+dome);ctx.quadraticCurveTo(x,y-dome,r,y+dome);
-  ctx.lineTo(r,b-c);ctx.quadraticCurveTo(r,b,r-c,b);ctx.lineTo(l+c,b);ctx.quadraticCurveTo(l,b,l,b-c);ctx.closePath();ctx.fill();
-  ctx.lineWidth=2;ctx.strokeStyle='#34343a';ctx.stroke();
-  ctx.setLineDash([5,5]);ctx.strokeStyle='#4a4a52';ctx.lineWidth=1.5;
-  ctx.beginPath();ctx.moveTo(l+w*0.08,y+dome*1.2+h*0.08);ctx.quadraticCurveTo(x,y-dome+h*0.12,r-w*0.08,y+dome*1.2+h*0.08);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#0a0a0b';ctx.strokeStyle='#2a2a2f';ctx.lineWidth=2;
-  ctx.beginPath();ctx.roundRect(x-w*0.36,y+h*0.36,w*0.72,h*0.5,w*0.08);ctx.fill();ctx.stroke();
-  ctx.strokeStyle='#55555d';ctx.lineWidth=w*0.012;ctx.setLineDash([2,3]);
-  ctx.beginPath();ctx.moveTo(x-w*0.3,y+h*0.43);ctx.lineTo(x+w*0.3,y+h*0.43);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#ec3750';ctx.beginPath();ctx.roundRect(x+w*0.22,y+h*0.42,w*0.045,h*0.09,3);ctx.fill();
-}
-function drawTag(){
-  const {x,y,rot,w}=tag,h=w*0.56;
-  ctx.save();ctx.translate(x,y);
-  if(tag.land>=0){ctx.fillStyle='#00000099';ctx.beginPath();ctx.ellipse(w*0.03,h*0.08,w*0.52,h*0.55,rot,0,Math.PI*2);ctx.fill()}
-  ctx.rotate(rot);
-  const hx=-w/2+h*0.26;
-  ctx.fillStyle=steel(h);
-  for(let i=0;i<9;i++){const t=i/8;ctx.beginPath();ctx.arc(hx-t*w*0.18,-t*h*0.9-Math.sin(t*Math.PI)*h*0.2,h*0.045,0,Math.PI*2);ctx.fill()}
-  const g=ctx.createLinearGradient(-w/2,-h/2,w/2,h/2);
-  for(const [o,c] of [[0,'#eef1f5'],[.2,'#eef1f5'],[.2,'#b9bec7'],[.34,'#b9bec7'],[.34,'#e2e5ea'],[.46,'#e2e5ea'],[.46,'#9aa0ab'],[.68,'#9aa0ab'],[.68,'#cfd3d9'],[1,'#cfd3d9']])g.addColorStop(o,c);
-  ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,h*0.2);ctx.fill();
-  ctx.lineWidth=Math.max(1,w*0.008);ctx.strokeStyle='#ffffffb0';ctx.beginPath();ctx.roundRect(-w/2+w*0.03,-h/2+w*0.03,w-w*0.06,h-w*0.06,h*0.3);ctx.stroke();
-  ctx.strokeStyle='#00000040';ctx.beginPath();ctx.roundRect(-w/2+w*0.034,-h/2+w*0.034,w-w*0.068,h-w*0.068,h*0.3);ctx.stroke();
-  ctx.fillStyle='#000';ctx.fillRect(hx-h*0.08,-h*0.08,h*0.16,h*0.16);
-  ctx.textAlign='left';ctx.textBaseline='middle';
-  const tx=-w/2+h*0.55;
-  const line=(t,s,yy)=>{ctx.font=`700 ${s}px "IBM Plex Mono",monospace`;ctx.fillStyle='#ffffffb0';ctx.fillText(t,tx+s*0.14,yy+s*0.14);ctx.fillStyle='#3d4048';ctx.fillText(t,tx,yy)};
-  line('KEYS',h*0.22,-h*0.1);line('HACK CLUB YSWS',h*0.085,h*0.12);line('YOU SHIP. WE SHIP.',h*0.085,h*0.25);
-  ctx.restore();
-}
-
-function frame(now){
-  raf=requestAnimationFrame(frame);
-  const dt=Math.min(0.033,(now-(last||now))/1000);last=now;clock+=dt;stT+=dt;
-  acc+=dt;while(acc>=1/60){physics(1/60);acc-=1/60}
-  const s=stretch();
-  if(state==='taut'&&drag&&s>SNAP)snap();
-
-  if(state==='drop'&&stT>1.5){state='tag';stT=0;tag.y0=-tag.w}
-  if(state==='tag'){
-    const tl=Math.sqrt(2*(tag.ty-tag.y0)/G);
-    if(stT<tl){tag.y=tag.y0+0.5*G*stT*stT;tag.rot=0.7-stT*1.2}
-    else{if(tag.land<0){tag.land=0;shake=6}const lt=stT-tl;tag.land=lt;
-      tag.y=tag.ty-tag.w*0.12*Math.exp(-5*lt)*Math.abs(Math.sin(11*lt));
-      tag.rot=-0.05+(0.7-tl*1.2+0.05)*Math.exp(-6*lt)*Math.cos(9*lt);
-      if(lt>1.0){state='zoom';stT=0;zoomF={x:tag.x,y:tag.y}}}
+    const tug = Math.max(0, Math.hypot(handlePos.x - anchor.x, handlePos.y - anchor.y) - chain.restLength);
+    const lampTarget = (light.isOn ? Math.min(60, innerHeight * 0.05) : 0) + tug * 0.5;
+    if (prefersReducedMotion) {
+      lampMotion.offset = lampTarget;
+    } else {
+      lampMotion.velocity += ((lampTarget - lampMotion.offset) * LAMP_STIFFNESS - lampMotion.velocity * LAMP_DAMPING) * seconds;
+      lampMotion.offset += lampMotion.velocity * seconds;
+    }
+    lamp.style.transform = `translateY(${lampMotion.offset.toFixed(1)}px)`;
   }
 
-  if(state!=='taut'){rise=Math.min(1,rise+dt/0.4)}
-  bagOff=(1-(1-Math.pow(1-rise,3)))*(H-bag.y+bag.dome+40);
-  ctx.setTransform(1/PX,0,0,1/PX,0,0);
-  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-  for(const st of stars){
-    const tw=Math.sin(clock*st.f+st.p);if(tw<-0.6&&!st.big)continue;
-    const sx=Math.floor((((st.x*W+clock*(4+st.z*14))%W)+W)%W/PX)*PX,sy=Math.floor(st.y*H/PX)*PX;
-    ctx.globalAlpha=st.big?1:(0.25+0.55*st.z)*(0.6+0.4*tw);ctx.fillStyle=st.c;ctx.fillRect(sx,sy,PX,PX);
-    if(st.big&&tw>-0.2){ctx.globalAlpha=0.55;ctx.fillRect(sx-PX,sy,PX,PX);ctx.fillRect(sx+PX,sy,PX,PX);ctx.fillRect(sx,sy-PX,PX,PX);ctx.fillRect(sx,sy+PX,PX,PX);
-      if(tw>0.6){ctx.globalAlpha=0.25;ctx.fillRect(sx-2*PX,sy,PX,PX);ctx.fillRect(sx+2*PX,sy,PX,PX);ctx.fillRect(sx,sy-2*PX,PX,PX);ctx.fillRect(sx,sy+2*PX,PX,PX)}}
+  function steelGradient(size) {
+    const gradient = context.createLinearGradient(0, -size * 0.4, 0, size * 0.4);
+    gradient.addColorStop(0, '#f4f6fa'); gradient.addColorStop(0.4, '#f4f6fa');
+    gradient.addColorStop(0.4, '#9aa0ad'); gradient.addColorStop(0.75, '#9aa0ad');
+    gradient.addColorStop(0.75, '#5e6372'); gradient.addColorStop(1, '#5e6372');
+    return gradient;
   }
-  ctx.globalAlpha=1;
-  if(state==='zoom'){
-    const p=Math.min(stT/1.5,1),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,sc=1+e*(Math.min(W*0.92,760)/tag.w-1)*1.15;
-    ctx.translate(W/2,H/2);ctx.scale(sc,sc);ctx.translate(-(W/2+(zoomF.x-W/2)*e),-(H/2+(zoomF.y-H/2)*e));
-    intro.style.opacity=String(1-Math.max(0,(p-0.7)/0.3));
-    if(p>=1){finish();return}
+
+  function drawLink(x, y, angle, faceOn) {
+    context.save();
+    context.translate(x, y);
+    context.rotate(angle);
+    context.strokeStyle = steelGradient(LINK_LENGTH);
+    if (faceOn) {
+      context.lineWidth = LINK_LENGTH * 0.2;
+      context.beginPath();
+      context.ellipse(0, 0, LINK_LENGTH * 0.62, LINK_LENGTH * 0.32, 0, 0, Math.PI * 2);
+      context.stroke();
+    } else {
+      context.lineWidth = LINK_LENGTH * 0.22;
+      context.lineCap = 'round';
+      context.beginPath();
+      context.moveTo(-LINK_LENGTH * 0.55, 0);
+      context.lineTo(LINK_LENGTH * 0.55, 0);
+      context.stroke();
+    }
+    context.restore();
   }
-  if(shake>0.3){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=0.86}
 
-  if(state!=='taut'){ctx.save();ctx.translate(0,bagOff);drawBag();ctx.restore()}
-  const heat=state==='taut'?Math.max(0,Math.min(1,(s-1.01)/(SNAP-1.01))):0;
-  for(let j=0;j<N-1;j++){
-    if(j===broken)continue;
-    const a=pts[j],b=pts[j+1];let mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    if(heat>0){mx+=(Math.random()-.5)*heat*3;my+=(Math.random()-.5)*heat*3}
-    drawLink(mx,my,Math.atan2(b.y-a.y,b.x-a.x),j%2===0,heat*0.85);
+  function draw() {
+    const anchor = chainAnchor();
+    context.setTransform(1 / PIXEL_SCALE, 0, 0, 1 / PIXEL_SCALE, 0, 0);
+    context.clearRect(0, 0, workshop.clientWidth, workshop.clientHeight);
+
+    // arm from the socket to the chain
+    context.fillStyle = '#2a2b30';
+    context.fillRect(anchor.socketX, anchor.y - 3, anchor.x - anchor.socketX, 7);
+    context.fillStyle = '#a3a6ae';
+    context.fillRect(anchor.socketX, anchor.y - 3, anchor.x - anchor.socketX, 3);
+
+    // the chain hangs on a curve that sags when slack and straightens when pulled
+    const endX = handlePos.x;
+    const endY = handlePos.y + 4;
+    const span = Math.hypot(endX - anchor.x, endY - anchor.y);
+    const sag = span < chain.restLength ? Math.sqrt(chain.restLength ** 2 - span ** 2) * 0.5 : 0;
+    const controlX = (anchor.x + endX) / 2 + sag * 0.3;
+    const controlY = (anchor.y + endY) / 2 + sag;
+    const linkCount = Math.max(5, Math.round(chain.restLength / (LINK_LENGTH * 0.85)));
+    for (let index = 0; index < linkCount; index++) {
+      const t = (index + 0.5) / linkCount;
+      const inverse = 1 - t;
+      const x = inverse * inverse * anchor.x + 2 * inverse * t * controlX + t * t * endX;
+      const y = inverse * inverse * anchor.y + 2 * inverse * t * controlY + t * t * endY;
+      const slopeX = 2 * inverse * (controlX - anchor.x) + 2 * t * (endX - controlX);
+      const slopeY = 2 * inverse * (controlY - anchor.y) + 2 * t * (endY - controlY);
+      drawLink(x, y, Math.atan2(slopeY, slopeX), index % 2 === 0);
+    }
+
+    handle.style.transform = `translate(${Math.round(handlePos.x - 22)}px, ${Math.round(handlePos.y)}px)`;
   }
-  if(state==='tag'||state==='zoom')drawTag();
 
-  for(const k of sparks){k.life-=dt;k.vy+=G*0.6*dt;k.x+=k.vx*dt;k.y+=k.vy*dt}
-  sparks=sparks.filter(k=>k.life>0);ctx.lineCap='round';
-  for(const k of sparks){ctx.globalAlpha=Math.min(1,k.life*2);ctx.strokeStyle='#ffd25e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(k.x,k.y);ctx.lineTo(k.x-k.vx*0.025,k.y-k.vy*0.025);ctx.stroke()}
-  ctx.globalAlpha=1;
+  function frame(time) {
+    const seconds = Math.min(0.033, (time - (lastFrameTime || time)) / 1000) || 1 / 60;
+    lastFrameTime = time;
+    step(seconds);
+    draw();
+    requestAnimationFrame(frame);
+  }
 
-  let ht='',hx=0,hy=0;
-  if(state==='taut'&&!drag){ht=clock>5?'GRAB THE CHAIN & YANK IT DOWN':'PULL THE CHAIN';hx=W/2;hy=(A.y+B.y)/2+L*3+(Math.floor(clock*3)%2)*4;if(Math.floor(clock*2)%4===3)ht=''}
-  else if(state==='taut'&&drag&&heat>0.15){ht=heat>0.7?'ALMOST...':'HARDER!';hx=ptr.x;hy=ptr.y-L*3}
-  hint.textContent=ht;hint.style.transform=`translate(${Math.round(hx)}px,${Math.round(hy)}px) translateX(-50%)`;
+  function pointerInWorkshop(event) {
+    const box = workshop.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  }
+
+  handle.addEventListener('pointerdown', event => {
+    const point = pointerInWorkshop(event);
+    Object.assign(drag, { active: true, pointerId: event.pointerId, startX: point.x, startY: point.y, pointerX: point.x, pointerY: point.y, moved: false, toggled: false });
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', event => {
+    if (!drag.active || event.pointerId !== drag.pointerId) return;
+    const point = pointerInWorkshop(event);
+    drag.pointerX = point.x;
+    drag.pointerY = point.y;
+    if (Math.hypot(point.x - drag.startX, point.y - drag.startY) > CLICK_DRAG_LIMIT) drag.moved = true;
+  });
+  function endDrag(event) {
+    if (!drag.active || event.pointerId !== drag.pointerId) return;
+    drag.active = false;
+    suppressNextClick = drag.moved;
+  }
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+
+  // a plain click, tap, Enter or Space pulls the chain once
+  handle.addEventListener('click', () => {
+    if (suppressNextClick) { suppressNextClick = false; return; }
+    yank();
+  });
+
+  addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(frame);
 }
 
-function nearest(e){
-  let best=-1,bd=Math.max(44,L*2);
-  for(let i=1;i<N-1;i++){const d=Math.hypot(e.clientX-pts[i].x,e.clientY-pts[i].y);if(d<bd){bd=d;best=i}}
-  return best;
-}
-cv.addEventListener('pointerdown',e=>{if(state!=='taut')return;const i=nearest(e);if(i<0)return;gi=i;drag=true;ptr={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){};cv.style.cursor='grabbing'});
-cv.addEventListener('pointermove',e=>{if(drag&&!auto)ptr={x:e.clientX,y:e.clientY};else if(state==='taut')cv.style.cursor=nearest(e)>=0?'grab':'default'});
-const up=()=>{if(!auto){drag=false;cv.style.cursor='default'}};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+/* ---------- FAQ and Docs modals ---------- */
+{
+  function seededRandom(seed) {
+    return () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  }
 
-function autoPull(){if(state!=='taut')return;gi=Math.floor(N/2);ptr={x:pts[gi].x,y:pts[gi].y};drag=true;auto=true}
-document.getElementById('pullBtn').addEventListener('click',autoPull);
-addEventListener('keydown',e=>{if(intro.classList.contains('gone'))return;if(e.key==='Escape'){finish();return}if((e.key==='ArrowDown'||e.key===' '||e.key==='Enter')){e.preventDefault();autoPull()}});
+  // a hand-drawn neon outline sized in real pixels, so it never stretches
+  function drawNeonFrame(dialog, seed) {
+    const panel = dialog.querySelector('.modal__panel');
+    const frame = dialog.querySelector('.modal__frame');
+    const width = panel.clientWidth;
+    const height = panel.clientHeight;
+    if (!width || !height) return;
+    const random = seededRandom(seed);
+    const inset = 8;
+    const wobble = 3;
+    const corners = [[inset, inset], [width - inset, inset], [width - inset, height - inset], [inset, height - inset]];
+    const points = [];
+    corners.forEach(([fromX, fromY], cornerIndex) => {
+      const [toX, toY] = corners[(cornerIndex + 1) % 4];
+      const segments = Math.max(2, Math.round(Math.hypot(toX - fromX, toY - fromY) / 70));
+      for (let index = 0; index < segments; index++) {
+        const t = index / segments;
+        points.push([fromX + (toX - fromX) * t + (random() - 0.5) * wobble * 2, fromY + (toY - fromY) * t + (random() - 0.5) * wobble * 2]);
+      }
+    });
+    const path = 'M' + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+    frame.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    frame.querySelectorAll('path').forEach(element => element.setAttribute('d', path));
+  }
 
-function finish(){cancelAnimationFrame(raf);hint.textContent='';intro.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0)}
-function start(){reset();intro.classList.remove('gone');document.body.classList.add('locked');last=0;acc=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
-document.getElementById('replay')?.addEventListener('click',start);
-addEventListener('resize',()=>{if(intro.classList.contains('gone'))return;if(state==='taut'&&!drag)reset()});
+  document.querySelectorAll('.modal').forEach((dialog, index) => {
+    const seed = 1234 + index * 977;
+    new ResizeObserver(() => drawNeonFrame(dialog, seed)).observe(dialog.querySelector('.modal__panel'));
+    dialog.querySelector('.modal__close').addEventListener('click', () => dialog.close());
+    // clicks on the backdrop land on the dialog element itself
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  });
 
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else start();
+  document.querySelectorAll('[data-opens]').forEach(button => {
+    const dialog = document.getElementById(button.dataset.opens);
+    button.addEventListener('click', () => dialog.showModal());
+  });
 }
 </script>
 </body>
